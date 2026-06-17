@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0d10" />
+  <title>Content Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">CONTENT WORKSPACE</div>
+      <h1>Content Studio</h1>
+      <p>Generate, revise, save, dan copy content dari link artikel.</p>
+    </div>
+    <button id="settingsBtn" class="ghost">⚙ Settings</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <div class="section-title">
+        <span>01</span>
+        <div>
+          <h2>Source Article</h2>
+          <p>Masukkan link artikel atau paste isi artikelnya.</p>
+        </div>
+      </div>
+
+      <label for="articleUrl">Link artikel</label>
+      <div class="url-row">
+        <input id="articleUrl" type="url" placeholder="https://example.com/article" />
+        <button id="fetchBtn">Ambil Artikel</button>
+      </div>
+
+      <div class="divider"><span>atau</span></div>
+
+      <label for="articleText">Isi artikel</label>
+      <textarea id="articleText" rows="12" placeholder="Konten artikel akan muncul di sini. Bisa diedit sebelum generate."></textarea>
+
+      <div class="meta-grid">
+        <div>
+          <label for="platform">Output</label>
+          <select id="platform">
+            <option value="x">X / Twitter</option>
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="all">Semua platform</option>
+          </select>
+        </div>
+        <div>
+          <label for="format">Format</label>
+          <select id="format">
+            <option value="single">Single post</option>
+            <option value="thread">Thread maksimal 5 post</option>
+            <option value="short">Caption pendek</option>
+            <option value="insightful">Insightful caption</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="extraInstruction">Instruksi tambahan</label>
+      <textarea id="extraInstruction" rows="4" placeholder="Contoh: angle optimistis, fokus ke katalis pasar, jangan terlalu hard selling."></textarea>
+
+      <button id="generateBtn" class="primary full">✨ Generate Content</button>
+      <div id="sourceStatus" class="status"></div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="section-title">
+        <span>02</span>
+        <div>
+          <h2>Generated Content</h2>
+          <p>Edit manual atau revisi menggunakan instruksi.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="copyBtn" class="ghost">Copy</button>
+        <button id="saveBtn" class="ghost">Save Draft</button>
+        <button id="clearBtn" class="ghost danger">Clear</button>
+      </div>
+
+      <textarea id="outputText" class="output" rows="22" placeholder="Hasil content akan muncul di sini."></textarea>
+
+      <label for="revisionInstruction">Revisi content</label>
+      <div class="revision-row">
+        <input id="revisionInstruction" type="text" placeholder="Contoh: bikin lebih punchy, pendekkan 20%, ganti hook..." />
+        <button id="reviseBtn">Revisi</button>
+      </div>
+      <div id="generationStatus" class="status"></div>
+    </section>
+  </main>
+
+  <section class="history-wrap">
+    <div class="history-head">
+      <div>
+        <div class="eyebrow">LOCAL DRAFTS</div>
+        <h2>Riwayat tersimpan</h2>
+      </div>
+      <button id="clearHistoryBtn" class="ghost danger">Hapus Semua</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </section>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings-card">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">API CONFIGURATION</div>
+          <h2>Settings</h2>
+        </div>
+        <button class="icon-btn" value="cancel">✕</button>
+      </div>
+
+      <div class="warning">
+        API key hanya disimpan di browser perangkat ini. Jangan hardcode key ke repository GitHub.
+      </div>
+
+      <label for="apiKey">AI API Key</label>
+      <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+
+      <label for="modelName">Model</label>
+      <input id="modelName" type="text" value="gpt-4.1-mini" />
+
+      <label for="brandRules">Brand Rules</label>
+      <textarea id="brandRules" rows="12"></textarea>
+
+      <div class="dialog-actions">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button id="saveSettingsBtn" value="default" class="primary">Save Settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="historyTemplate">
+    <article class="history-card">
+      <div class="history-meta"></div>
+      <div class="history-title"></div>
+      <div class="history-preview"></div>
+      <div class="history-actions">
+        <button class="load-draft ghost">Load</button>
+        <button class="copy-draft ghost">Copy</button>
+        <button class="delete-draft ghost danger">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
